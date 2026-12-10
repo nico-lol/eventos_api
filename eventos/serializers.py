@@ -10,7 +10,7 @@ class EventoSerializer(serializers.ModelSerializer):
         fields = ["id", "nombre", "lugar", "descripcion", "valor",
                 "cupos", "cupos_disponibles"]
 
-def validate_cupos(self, valor):
-    if valor < 1:
-        raise serializers.ValidationError("Debe tener al menos 1 cupo.")
-    return valor
+    def validate_cupos(self, valor):
+        if valor < 1:
+            raise serializers.ValidationError("Debe tener al menos 1 cupo.")
+        return valor
